@@ -1855,6 +1855,11 @@ footer {
 
 .container.project-page { max-width: 900px; padding-bottom: 80px; }
 .page-header { margin-top: 50px; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+@media (min-width: 801px) {
+    .tyllage-detail .page-header { flex-wrap: nowrap; }
+    .tyllage-detail .page-header > div:first-child { min-width: 0; }
+    .tyllage-detail .page-header > .back-link { flex: 0 0 auto; white-space: nowrap; }
+}
 .project-details > h2:first-child { margin-top: 0; }
 .page-title { font-size: 3rem; font-weight: 800; margin: 0 0 10px; line-height: 1.1; }
 .page-subtitle { font-size: 1.2rem; color: var(--text-secondary); font-family: 'Fira Code', monospace; margin: 0; }

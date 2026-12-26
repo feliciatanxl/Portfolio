@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SyncAI</title>
-  <meta name="description" content="SyncAI is a proposed AI-powered smart work planner for Town Council officers, developed for EMS Challenge 12i. Explore the concept, AI features and Microsoft integration roadmap.">
+  <meta name="description" content="SyncAI is a full-stack work planning and case management app for Town Council teams, developed for EMS Challenge 12i.">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Fira+Code:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link href="../../index.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -30,7 +30,7 @@
     <header class="page-header">
       <div>
         <h1 class="page-title">SyncAI</h1>
-        <p class="page-subtitle">AI-Powered Smart Work Planner | EMS Challenge 12i</p>
+        <p class="page-subtitle">Work Planning &amp; Case Management | EMS Challenge 12i</p>
       </div>
       <a href="../" class="back-link">
         cd ../projects <i class="fas fa-arrow-right"></i>
@@ -40,91 +40,51 @@
     <div class="ty-project-columns">
       <article class="project-details ty-main">
         <h2>Project Overview</h2>
-        <p><strong>SyncAI</strong> is an AI-powered Smart Work Planner concept developed by a three-member team for <strong>EMS Challenge 12i</strong>. It explores how Town Council officers can prioritise their responsibilities, organise available time and respond more effectively to unexpected changes.</p>
-        <p>Designed as a <strong>Microsoft-based workforce planning assistant</strong>, SyncAI aims to bring together assigned tasks, calendar commitments and practical AI recommendations in a single planning experience for officers and supervisors.</p>
-        <p class="ty-muted">This page documents ongoing project discovery, architecture planning and prototype exploration. The AI features and Microsoft 365 integrations below describe proposed capabilities unless explicitly stated otherwise.</p>
+        <p><strong>SyncAI</strong> is a full-stack work planning and case management app developed by a four-member team for <strong>EMS Challenge 12i</strong>. Town Council officers can manage assigned duties, calendar commitments and case follow-ups. Supervisors can assign work and review team availability.</p>
+        <p>The team used a brainstorming whiteboard to map how urgent incidents and staff absences can affect later duties, appointments and deadlines. The project began as an interactive HTML, CSS and JavaScript prototype and now includes a React workspace backed by an Express API and PostgreSQL.</p>
 
-        <h2>The Problem We Are Exploring</h2>
-        <p>Officers juggle deadlines, meetings, recurring duties and urgent operational requests. A task list alone cannot tell them whether everything can realistically fit into their day or what needs to change when priorities shift.</p>
-        <p>Supervisors may also need better visibility into team capacity, potential delays and operational continuity when an officer becomes unexpectedly unavailable. These are design questions to validate with the client, not claims of measured problems at a particular Town Council.</p>
+        <h2>01 / Smart Planning</h2>
+        <p>The planner uses working preferences, availability exceptions and Outlook calendar data to suggest time blocks. Officers can track duty progress in the team calendar and review conflicts and draft entries before applying schedule changes.</p>
+        <p>AI-assisted review provides advice on assignments and schedule drafts. Scheduling rules check whether a proposed plan fits, and managers can review suggested assignment changes before approving them.</p>
 
-        <h2>What We're Designing</h2>
-        <div class="code-snippet ty-highlight">
-          <p><strong>&gt; AI Task Intelligence:</strong> Explore natural-language task input, explainable priority recommendations, effort estimates and deadline-aware task organisation.</p>
-          <p><strong>&gt; Smart Daily &amp; Weekly Planning:</strong> Generate feasible suggested time blocks around meetings, working hours, task effort and dependencies.</p>
-          <p><strong>&gt; Dynamic Replanning:</strong> Demonstrate how urgent assignments affect the current schedule, with proposed alternatives for officer approval.</p>
-          <p><strong>&gt; Team Capacity &amp; Continuity:</strong> Explore workload visibility, early risk indicators, unexpected absence scenarios and supervisor-reviewed reassignment suggestions.</p>
-        </div>
+        <p>The static prototype also explores what happens when a staff absence or urgent incident disrupts a plan. Using fictional scenarios, it compares leaving the plan as is, rescheduling work or reassigning it for a manager to review.</p>
 
-        <h2>01 / UI &amp; Prototype Exploration</h2>
-        <p>The initial direction is a <strong>responsive HTML, CSS and JavaScript concept prototype</strong> with separate officer and supervisor experiences. The interface is being explored around a personal dashboard, Smart Planner, workload overview, AI insights and a What-If Simulator.</p>
-        <div class="project-card ty-window-preview">
-          <div class="window-bar"><div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div><span class="file-name">syncai / concept-prototype</span></div>
-          <div class="ty-preview-content">
-            <h3>SyncAI — Smart Work Planner</h3>
-            <p>The design explores task priorities, realistic calendar suggestions and supervisor workload analysis. Early demonstrations may use simulated scenarios and synthetic data, rather than live AI or Town Council systems.</p>
-            <div class="ty-preview-actions">
-              <a class="terminal-btn" href="https://canva.link/gtk18ohrs1coerx" target="_blank" rel="noopener noreferrer"><i class="fas fa-lightbulb"></i> Brainstorming Whiteboard</a>
-            </div>
-          </div>
-        </div>
+        <h2>02 / Case Action Centre</h2>
+        <p>Officers and supervisors can move cases through stages, assign ownership, record communications and attach evidence. Checkpoints and blockers show what needs follow-up, while the case history preserves context when ownership changes.</p>
 
-        <h2>02 / My Role &amp; Contributions</h2>
-        <p>Working with two teammates, I am involved in exploring the challenge requirements and shaping how SyncAI's AI modules, user journeys and Microsoft-based architecture could fit together. Responsibilities will continue to evolve as the team's implementation scope is finalised.</p>
-        <div class="code-snippet ty-highlight">
-          <p><strong>&gt; Requirements &amp; Problem Discovery:</strong> Develop meaningful questions around prioritisation, scheduling, staff availability, workload capacity and supervisory decision-making.</p>
-          <p><strong>&gt; AI Feature Exploration:</strong> Brainstorm task intelligence, feasible schedule generation, workload forecasting and absence impact simulations.</p>
-          <p><strong>&gt; Frontend &amp; UX Prototyping:</strong> Explore a clear, responsive officer dashboard and supervisor interface before moving to the full application.</p>
-          <p><strong>&gt; Technical Planning:</strong> Evaluate React, Node.js/Express, PostgreSQL, Microsoft Graph and Azure AI services, including JavaScript versus TypeScript options.</p>
-        </div>
+        <h2>03 / Microsoft 365 &amp; Team Access</h2>
+        <p>Microsoft Entra ID handles sign-in, and Microsoft Graph connects Outlook Calendar and Microsoft To Do. The app supports member, manager and administrator roles. Administrators can manage teams and review activity logs.</p>
 
-        <h2>03 / Proposed Microsoft &amp; AI Architecture</h2>
-        <p>SyncAI is planned around a web frontend, an API backend and a shared data model. Subject to the client's environment and permissions, <strong>Microsoft Entra ID</strong> could provide authentication, while <strong>Microsoft Graph</strong> could connect calendars and tasks from Outlook and Microsoft To Do.</p>
-        <div class="code-snippet ty-highlight">
-          <p><strong>&gt; Microsoft Data:</strong> Outlook Calendar and Microsoft To Do as the initial integration priorities; Teams, Planner and SharePoint remain optional.</p>
-          <p><strong>&gt; Task Understanding:</strong> Azure OpenAI is being considered for extracting tasks and explaining recommendations, with application-side validation.</p>
-          <p><strong>&gt; Scheduling Logic:</strong> A rule-based or constraint-aware engine would check availability and feasibility rather than allowing a language model to invent a timetable.</p>
-          <p><strong>&gt; Human Oversight:</strong> Officers and supervisors would review proposed scheduling or reassignment changes before anything is written back.</p>
-        </div>
-
-        <h2>04 / Development Approach</h2>
-        <div class="code-snippet ty-highlight">
-          <p><strong>&gt; Discovery:</strong> Validate real operational workflows, constraints, user roles and success criteria with EMS.</p>
-          <p><strong>&gt; Prototype:</strong> Build interactive officer and supervisor screens using synthetic tasks, calendars and disruption scenarios.</p>
-          <p><strong>&gt; MVP:</strong> Develop task management, feasible scheduling and clear explanations with a shared application data model.</p>
-          <p><strong>&gt; Integration &amp; Evaluation:</strong> Add approved Microsoft APIs and AI services where accessible, then evaluate planning accuracy, usefulness and usability.</p>
-        </div>
-
-        <p class="ty-disclaimer"><strong>Project status:</strong> Early-stage discovery and prototype exploration. Proposed AI intelligence, performance gains and external integrations are not presented as completed, validated or deployed functionality. This independent portfolio summary does not imply EMS endorsement.</p>
+        <h2>04 / My Role &amp; Contributions</h2>
+        <p>I helped explore the challenge requirements, map officer and supervisor workflows, and shape the initial prototype and full-stack architecture. My brainstorming focus was task visibility, including case search, progress checkpoints and evidence attachments.</p>
       </article>
 
       <aside aria-label="Project details" class="ty-aside">
         <div class="project-card ty-sidebar-card">
           <h3>Focus</h3>
-          <p>AI-assisted scheduling, task prioritisation &amp; workforce capacity planning</p>
-          <h3>Technology Options</h3>
+          <p>Duty scheduling, case follow-up and team coordination</p>
+          <h3>Technology</h3>
           <div class="ty-tags">
-            <span class="code-name">HTML / CSS / JS Prototype</span>
-            <span class="code-name">React (planned)</span>
-            <span class="code-name">JavaScript / TypeScript</span>
+            <span class="code-name">React / Vite</span>
+            <span class="code-name">Fluent UI</span>
+            <span class="code-name">FullCalendar</span>
             <span class="code-name">Node.js / Express</span>
             <span class="code-name">PostgreSQL</span>
-            <span class="code-name">REST APIs</span>
-            <span class="code-name">Microsoft Graph (planned)</span>
-            <span class="code-name">Azure OpenAI (planned)</span>
+            <span class="code-name">Microsoft Entra ID</span>
+            <span class="code-name">Microsoft Graph</span>
           </div>
+          <h3>Team</h3>
+          <p>Four members</p>
           <h3>My Role</h3>
-          <p>Project Team Member / AI Feature &amp; Full-Stack Solution Planning</p>
+          <p>Project Team Member / Requirements, UX Prototyping &amp; Technical Planning</p>
           <h3>Timeline</h3>
-          <p>Oct 2026 – Present</p>
+          <p>Oct 2026 &ndash; Present</p>
           <h3>Project Status</h3>
-          <span class="status-tag ty-status">EMS 12i · Discovery</span>
-          <span class="status-tag ty-status">UI Prototype · Exploration</span>
-          <span class="status-tag ty-status">Microsoft 365 · Planned</span>
+          <span class="status-tag ty-status">EMS 12i &middot; In Development</span>
           <h3>Links</h3>
           <div class="ty-links">
             <a class="terminal-btn" href="https://canva.link/gtk18ohrs1coerx" target="_blank" rel="noopener noreferrer">
-              <i class="fas fa-pen-ruler"></i> Canva Whiteboard
+              <i class="fas fa-pen-ruler"></i> Brainstorming Whiteboard
             </a>
             <a class="terminal-btn" href="https://canva.link/mj5fxpm0awbxown" target="_blank" rel="noopener noreferrer">
               <i class="fas fa-file-powerpoint" aria-hidden="true"></i> Proposal Slides

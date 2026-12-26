@@ -6,7 +6,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title>SoLeaf</title>
   <link rel="canonical" href="../soleaf/"/>
-  <meta content="Explore SoLeaf, a Singapore AgriTech venture building farm-aware AI sales automation, from WhatsApp enquiries to stock-backed orders and operator oversight." name="description"/>
+  <meta content="Explore SoLeaf and Sproutsy, its flagship product for local farm discovery, produce sales and farm operations." name="description"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Fira+Code:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
   <link href="../../index.css" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
@@ -31,7 +31,7 @@
   <header class="page-header">
     <div>
       <h1 class="page-title">SoLeaf</h1>
-      <p class="page-subtitle">AI-Powered Farm Sales Automation</p>
+      <p class="page-subtitle">Sproutsy &middot; Local Farm Discovery &amp; Sales</p>
     </div>
     <a href="../" class="back-link">cd ../projects <i class="fas fa-arrow-right"></i></a>
   </header>
@@ -39,64 +39,26 @@
   <div class="ty-project-columns">
     <article class="project-details ty-main">
 
-      <h2>The Problem</h2>
-      <p>For farms selling to repeat buyers, a simple enquiry can trigger several manual steps: checking stock, confirming quantities or pricing, updating an order record and following up with the customer. When those details are spread across chats and spreadsheets, fulfilling the next order can be harder than it should be.</p>
-      <p class="ty-muted">These are the problems informing our product discovery, not verified claims about any named farm's operations.</p>
+      <h2>Project Overview</h2>
+      <p><strong>SoLeaf</strong> is a Singapore AgriTech company building tools for local farms to reach buyers and manage sales. Its flagship product, <strong>Sproutsy</strong>, helps shoppers discover Singapore farms and explore their produce. On the farm side, we are developing tools for enquiries, availability, orders and fulfilment.</p>
+      <p>Our farm discovery highlighted two connected challenges. Buyers may place repeat orders through WhatsApp, while farm teams have to match those requests against changing harvests with limited staff time. That led us to design the ordering workflow alongside inventory and harvest views.</p>
 
-      <h2>Our Product</h2>
-      <p>Our immediate focus is <strong>AI-assisted WhatsApp sales automation</strong> backed by farm-controlled information. Instead of a generic chatbot that only responds to messages, the proposed system helps connect each enquiry to the farm's inventory and sales workflow.</p>
-
-      <ol class="ty-flow" aria-label="Proposed enquiry-to-order workflow">
-        <li><span class="ty-step-num">01 / INBOX</span><strong>Customer enquiry</strong><small>Buyer messages the farm</small></li>
-        <li><span class="ty-step-num">02 / AI</span><strong>Assisted reply</strong><small>Understand the request</small></li>
-        <li><span class="ty-step-num">03 / CHECK</span><strong>Verify details</strong><small>Stock and buyer pricing</small></li>
-        <li><span class="ty-step-num">04 / ORDER</span><strong>Confirm or escalate</strong><small>Human review when needed</small></li>
-        <li><span class="ty-step-num">05 / OPS</span><strong>Farm dashboard</strong><small>Track orders and fulfilment</small></li>
-      </ol>
-      <p class="ty-muted">Proposed MVP workflow. AI and WhatsApp Business API integrations are planned; they are not described here as production-ready.</p>
-
-      <h2>What Makes It Farm-Aware?</h2>
+      <h2>01 / Product &amp; Prototypes</h2>
       <div class="code-snippet ty-highlight">
-        <p><strong>&gt; Stock-backed conversations:</strong> Design replies around information approved by the farm rather than invented availability or pricing.</p>
-        <p><strong>&gt; Orders, not just chats:</strong> Connect enquiries to structured order records and a farm-operator view.</p>
-        <p><strong>&gt; Human oversight:</strong> Route uncertain requests, exceptions and sensitive decisions to staff for review.</p>
-        <p><strong>&gt; Repeat-buyer relationships:</strong> Make it easier for farms to support familiar buyers and future reorders as the product matures.</p>
+        <p><strong>Sproutsy</strong> brings together shopper, farm operator and administrator portals. Shoppers can discover farms, browse produce in a 3D virtual farm shop, save items, build a basket and track orders. Farm operators can manage listings, inventory, harvests, enquiries, promotions and fulfilment. Administrators can manage farm onboarding and moderate listings.</p>
+        <p><strong>EverCrop</strong> is an earlier web prototype with separate shopper and farm portals. It uses demo data to illustrate WhatsApp sales, farm-direct shopping and order management.</p>
+        <p><strong>Tyllage / MEOD Farm</strong> began with web prototypes for farm discovery, produce listings and visitor experiences. The linked Railway demo is the React website. Earlier Tyllage research also explored matching harvests to buyer demand and comparing sales routes.</p>
       </div>
 
-      <h2>01 / Product Foundation &amp; Prototypes</h2>
-      <p>Our earlier <strong>LeafPlant proof of concept</strong> and farm-specific exploration helped shape the current product direction. The new SoLeaf platform is intended as a reusable software product for farms, rather than a solution owned by or limited to one prospective pilot partner.</p>
-      <p>We also explored farm workflows through a <strong>MEOD-focused demonstration prototype</strong>. That work is a reference and learning step, not the current flagship product or a claim of customer adoption.</p>
-      <div class="project-card ty-window-preview">
-        <div class="window-bar">
-          <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
-          <span class="file-name">SoLeaf / earlier prototype exploration</span>
-        </div>
-        <div class="ty-preview-content">
-          <h3>Explore the Earlier Prototype</h3>
-          <p>A public concept demonstration from our farm discovery work. Any stock levels, prices, orders and workflows shown may be illustrative.</p>
-          <div class="ty-preview-actions">
-            <a class="terminal-btn" href="https://tyllage.github.io/Tyllage-MEOD-Vibecode/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> View Prototype</a>
-          </div>
-        </div>
-      </div>
+      <h2>02 / Technical Implementation</h2>
+      <p>Sproutsy uses React and Three.js on the frontend, with a Node.js and Express API backed by PostgreSQL. Amazon Cognito handles sign-in and portal roles, and Amazon S3 supports image uploads. The code includes WhatsApp shopping and inbox workflows, Stripe payment integration, and Groq-powered assistance for shoppers and farm operators.</p>
 
-      <h2>02 / My Role &amp; Contributions</h2>
-      <p>As a <strong>co-founder of SoLeaf</strong>, I work with my co-founder and team to turn farm-sales challenges into a focused product roadmap, prototypes and implementation plans. My work sits across <strong>software engineering and technical product management</strong>.</p>
-      <div class="code-snippet ty-highlight">
-        <p><strong>&gt; Product Strategy:</strong> Translate feedback into MVP priorities, user stories, requirements, workflows and pilot-validation criteria.</p>
-        <p><strong>&gt; Software Engineering:</strong> Work on full-stack prototype development and plan the React, Node.js/Express, API and PostgreSQL architecture.</p>
-        <p><strong>&gt; AI &amp; Integration Design:</strong> Define stock-aware responses, order handoff and human escalation; investigate the WhatsApp Business API and model integration.</p>
-        <p><strong>&gt; Team &amp; Delivery:</strong> Coordinate planning, documentation, development decisions and iterative reviews with the founding team.</p>
-      </div>
+      <h2>03 / My Role &amp; Contributions</h2>
+      <p>As a <strong>co-founder of SoLeaf</strong>, I work across technical product management and software development. I help translate farm interviews and market research into requirements, prototype buyer and operator workflows, and shape the architecture for stock checks, order handoff and staff review.</p>
+      <p>I also coordinate documentation and product reviews with the team as we refine the scope for testing with farms and shoppers.</p>
 
-      <h2>03 / Roadmap</h2>
-      <div class="ty-timeline" aria-label="SoLeaf product roadmap">
-        <div class="ty-timeline-item"><strong>Discover &amp; Prototype <span class="ty-label">/ Foundation</span></strong><span>Customer workflows, early proof of concept and farm-specific demonstrations.</span></div>
-        <div class="ty-timeline-item"><strong>Sales MVP <span class="ty-label">/ Immediate priority</span></strong><span>AI-assisted enquiries, controlled stock checks, order handling and operator dashboard.</span></div>
-        <div class="ty-timeline-item"><strong>Pilot &amp; Validate <span class="ty-label">/ Proposed</span></strong><span>Test response time, order accuracy, manual effort and workflow usability with permission and appropriate safeguards.</span></div>
-        <div class="ty-timeline-item"><strong>Advanced Intelligence <span class="ty-label">/ Future research</span></strong><span>Explore demand intelligence, stronger repeat-buyer support and analytics only after core workflows are validated.</span></div>
-      </div>
-      <p class="ty-muted">Current priorities are sales automation and practical validation. IoT, robotics and digital-twin research are outside the immediate MVP.</p>
+      <h2>04 / Roadmap</h2>
+      <p>We are refining farm discovery and the workflow from enquiry to fulfilment. Planned validation will focus on whether shoppers can find produce they want, whether staff can confirm availability and orders accurately, and where the workflow saves manual effort.</p>
 
       <h2>Connect With SoLeaf</h2>
       <p>Learn more about the venture through our public channels. Code, commercial data and internal planning materials may not be publicly accessible.</p>
@@ -124,31 +86,41 @@
   <p>Access to a public demonstration does not grant a licence to proprietary materials or authority to represent SoLeaf. Third-party libraries, licensed assets, pre-existing work, educational-institution IP and client-provided content remain subject to their respective owners' rights and applicable licences.</p>
   <p><strong>Permission requests:</strong> <a href="mailto:soleaf.co@gmail.com">soleaf.co@gmail.com</a>. This notice does not restrict rights that cannot lawfully be excluded.</p>
   </div>
-      <p class="ty-disclaimer"><strong>Project status:</strong> Independent, early-stage product development. Mockups, example conversations and prototype data are illustrative. Planned integrations, pilot activity and business outcomes are not represented as deployed or verified. Prior MEOD exploration does not imply endorsement.</p>
+      <p class="ty-disclaimer"><strong>Project status</strong> &middot; Sproutsy is in development. The features above describe the codebase. Live payment and WhatsApp availability depend on deployment configuration, and pilot outcomes remain to be validated.</p>
     </article>
 
     <aside class="ty-aside" aria-label="SoLeaf product and project details">
       <div class="project-card ty-sidebar-card">
         <h3>Venture</h3><p>SoLeaf · Singapore</p>
-        <h3>Product Focus</h3><p>Farm-aware WhatsApp sales automation</p>
+        <h3>Product Focus</h3><p>Local farm discovery, sales and order fulfilment</p>
         <h3>Core Workflow</h3><p>Enquiry → Stock check → Order → Staff oversight → Fulfilment</p>
-        <h3>Tech Direction</h3>
+        <h3>Technology</h3>
         <div class="ty-tags">
           <span class="code-name">React</span>
           <span class="code-name">Node.js</span>
           <span class="code-name">Express</span>
           <span class="code-name">PostgreSQL</span>
           <span class="code-name">REST APIs</span>
-          <span class="code-name">WhatsApp API (planned)</span>
-          <span class="code-name">AI API (planned)</span>
-          <span class="code-name">AWS (future)</span>
+          <span class="code-name">Three.js</span>
+          <span class="code-name">Amazon Cognito</span>
+          <span class="code-name">Amazon S3</span>
+          <span class="code-name">WhatsApp</span>
+          <span class="code-name">Stripe</span>
+          <span class="code-name">Groq</span>
         </div>
         <h3>My Role</h3><p>Co-Founder / Product Strategy / Full-Stack Development</p>
         <h3>Timeline</h3><p>Product exploration: Aug 2026 – Present<br>LLP registered: Oct 2026</p>
         <h3>Development Status</h3>
-        <span class="status-tag ty-status">Early PoC · Explored</span>
-        <span class="status-tag ty-status">Sales MVP · In Development</span>
-        <span class="status-tag ty-status">Live Integration · Planned</span>
+        <span class="status-tag ty-status">Earlier Prototypes</span>
+        <span class="status-tag ty-status">Sproutsy · In Development</span>
+        <span class="status-tag ty-status">Live Workflows · Validation Pending</span>
+        <h3>Links</h3>
+        <div class="ty-links">
+          <a class="terminal-btn" href="https://sproutsysg.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-seedling" aria-hidden="true"></i> Sproutsy</a>
+          <a class="terminal-btn" href="https://soleafsg.com/" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> SoLeaf Website</a>
+          <a class="terminal-btn" href="https://soleaf-evercrop-v1.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> EverCrop Prototype</a>
+          <a class="terminal-btn" href="https://tyllage-meod.up.railway.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> MEOD Farm Demo</a>
+        </div>
         <p class="ty-muted ty-legal">The product is developed by SoLeaf. This page highlights my contributions; it does not transfer company intellectual property.</p>
       </div>
     </aside>

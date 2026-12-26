@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChopeLah | Campus Equipment Loan System</title>
+  <meta name="description" content="ChopeLah helps students borrow campus equipment and gives staff a shared record of bookings, pickups and returns.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Fira+Code:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="../../index.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="../../assets/logo.png" rel="icon" type="image/png">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a class="logo" href="../../">'FT<span class="cursor-blink">_</span>'</a>
+      <button aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" id="menu-toggle" type="button"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../me/">About Me</a></li>
+        <li class="dropdown"><a href="#">Experiences <i class="fas fa-chevron-down"></i></a><div class="dropdown-content"><a href="../../career/">&gt;_ Career Log</a><a href="../../global/">&gt;_ Global Footprint</a></div></li>
+        <li><a class="active" href="../">Projects</a></li>
+        <li class="dropdown"><a href="#">Achievements <i class="fas fa-chevron-down"></i></a><div class="dropdown-content"><a href="../../achievements/">&gt;_ Project Milestones</a><a href="../../awards/">&gt;_ Academic Awards</a><a href="../../certs/">&gt;_ Tech Certifications</a><a href="../../community/">&gt;_ Community Service</a></div></li>
+        <li><a href="../../competitions/">Competitions</a></li>
+        <li><a class="nav-btn" href="../../#contact">Contacts</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container tyllage-detail">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">ChopeLah</h1>
+        <p class="page-subtitle">Campus Equipment Booking &amp; Loan Management</p>
+      </div>
+      <a href="../" class="back-link">
+        cd ../projects <i class="fas fa-arrow-right"></i>
+      </a>
+    </header>
+
+    <div class="ty-project-columns">
+      <article class="project-details ty-main">
+        <h2>Project Overview</h2>
+        <p><strong>ChopeLah</strong> is a campus equipment loan system that connects student borrowing with staff inventory management. It gives students a place to browse and request equipment such as cameras and electronics kits, and gives staff a record of who has each unit, when it is due and what condition it is in.</p>
+
+        <h2>01 / From Request to Return</h2>
+        <p>Students search the catalogue, check dates and submit a request. Staff approve the request against a specific asset-tagged unit, record collection at the counter and inspect the equipment on return. Staff can flag damaged units for maintenance and review a loan's audit history.</p>
+
+        <h2>02 / Preventing Double Lending</h2>
+        <p>A pending request leaves equipment available. Approval uses a DynamoDB transaction to reserve a specific unit for each booked day. If another approval claims an overlapping date, the transaction fails and the request stays pending so staff can offer another unit or date range.</p>
+        <p>Collection creates a separate custody record for the physical unit. If a borrower returns it late, that record blocks the next handover until staff record the return, even when the next booking is already approved.</p>
+
+        <h2>03 / AWS Architecture &amp; Rollout</h2>
+        <p>The React and Vite frontend and Node.js API are implemented for local development. The target AWS setup uses Amplify Hosting for the website, Cognito for sign-in, API Gateway and Lambda for the API, DynamoDB for loan records and private S3 storage for equipment photos.</p>
+        <p>The rollout plan covers scheduled loan reminders and a parameterised CloudFormation setup for additional campuses. AWS deployment and live verification are pending.</p>
+
+        <h2>04 / My Role &amp; Contributions</h2>
+        <p>I designed the student and staff workflows, built the React interface and Node.js API, and modelled the reservation and handover rules in DynamoDB. I also planned how the app could be deployed and rolled out to additional campuses on AWS.</p>
+      </article>
+
+      <aside aria-label="Project details" class="ty-aside">
+        <div class="project-card ty-sidebar-card">
+          <h3>Focus</h3>
+          <p>Equipment availability, loan tracking and staff handovers</p>
+          <h3>Technology</h3>
+          <div class="ty-tags">
+            <span class="code-name">React / Vite</span>
+            <span class="code-name">Node.js</span>
+            <span class="code-name">Amazon DynamoDB</span>
+          </div>
+          <h3>My Role</h3>
+          <p>Full-Stack Development &amp; AWS Architecture</p>
+          <h3>Timeline</h3>
+          <p>Dec 2026 &ndash; Present</p>
+          <h3>Project Status</h3>
+          <span class="status-tag ty-status">In Development</span>
+          <h3>Links</h3>
+          <div class="ty-links">
+            <a class="terminal-btn" href="https://canva.link/s7ye4v0bvluq5dp" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-lines" aria-hidden="true"></i> Canva Report</a>
+            <a class="terminal-btn" href="https://github.com/feliciatanxl/ChopeLah" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub Repository</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer><p>© 2026 Felicia Tan. Handcrafted with &lt;code /&gt;</p></footer>
+  <button aria-hidden="true" aria-label="Scroll to top" class="scroll-to-top" id="scroll-to-top" tabindex="-1" title="Scroll to top" type="button"><span aria-hidden="true">↑</span></button>
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      const icon = menuToggle.querySelector('i');
+      icon.classList.toggle('fa-bars', !isOpen);
+      icon.classList.toggle('fa-times', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  </script>
+  <script src="../../responsive-nav.js"></script>
+</body>
+</html>
